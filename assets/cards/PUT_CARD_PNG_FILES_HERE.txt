@@ -1,0 +1,1 @@
+Put your 54 card-front PNGs and card back.png in this folder. See README.txt for exact filenames.
