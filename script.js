@@ -44,7 +44,8 @@ function makeCard(card,index) {
     img.onerror = () => {
       img.style.background = "linear-gradient(135deg,#f8d84c,#ec70a4)";
       img.alt = `${card.label} image not added yet`;
-  };
+    };
+  };  
 
   const label = document.createElement("div");
   label.className = "card-label";
