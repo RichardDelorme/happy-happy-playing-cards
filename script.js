@@ -27,19 +27,36 @@ function playSound(id) {
 }
 function cardPath(card){ return `assets/cards/${card.file}`; }
 function backPath(){ return "assets/cards/card back.png"; }
+
 function makeCard(card,index) {
   const button = document.createElement("button");
-  button.className = "playing-card"; button.type = "button";
+  button.className = "playing-card";
+  button.type = "button";
   button.setAttribute("aria-label",`Open ${card.label}`);
-  const img = document.createElement("img"); img.src = cardPath(card); img.alt = card.label;
- img.onerror = () => {
-  console.error("CARD IMAGE FAILED:", img.src);
-  img.alt = "IMAGE NOT FOUND: " + card.file;
-}; img.onerror = () => { img.style.background = "linear-gradient(135deg,#f8d84c,#ec70a4)"; img.alt = `${card.label} image not added yet`; }; };
-  const label = document.createElement("div"); label.className="card-label"; label.textContent=card.label;
-  button.append(img,label); button.addEventListener("click",()=>openViewer(index));
+
+  const img = document.createElement("img");
+  img.src = cardPath(card);
+  img.alt = card.label;
+
+  img.onerror = () => {
+    console.error("CARD IMAGE FAILED:", img.src);
+    img.src = "assets/cards/card back.png";
+    img.onerror = () => {
+      img.style.background = "linear-gradient(135deg,#f8d84c,#ec70a4)";
+      img.alt = `${card.label} image not added yet`;
+    };
+  };
+
+  const label = document.createElement("div");
+  label.className = "card-label";
+  label.textContent = card.label;
+
+  button.append(img,label);
+  button.addEventListener("click",()=>openViewer(index));
+
   return button;
 }
+
 function render() {
   grid.innerHTML = "";
   const filtered = cards.map((c,i)=>({...c,index:i})).filter(c=>activeFilter==="all"||c.suit===activeFilter);
