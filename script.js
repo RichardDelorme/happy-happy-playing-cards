@@ -5,8 +5,8 @@ const cards = [];
 for (const suit of suits) {
   for (const rank of ranks) cards.push({name:`${rank} of ${suit}`, file:`${rank} of ${suit}.png`, suit, label:`${rank[0].toUpperCase()+rank.slice(1)} of ${suit[0].toUpperCase()+suit.slice(1)}`});
 }
-cards.push({name:"Joker 1",file:"Joker 1.png",suit:"Jokers",label:"Joker 1"});
-cards.push({name:"Joker 2",file:"Joker 2.png",suit:"Jokers",label:"Joker 2"});
+cards.push({name:"joker 1",file:"joker 1.png",suit:"jokers",label:"joker 1"});
+cards.push({name:"joker 2",file:"joker 2.png",suit:"jokers",label:"joker 2"});
 
 const grid = document.getElementById("cardGrid");
 const visibleCount = document.getElementById("visibleCount");
