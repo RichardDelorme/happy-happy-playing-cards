@@ -32,7 +32,10 @@ function makeCard(card,index) {
   button.className = "playing-card"; button.type = "button";
   button.setAttribute("aria-label",`Open ${card.label}`);
   const img = document.createElement("img"); img.src = cardPath(card); img.alt = card.label;
-  img.onerror = () => { img.src = "assets/cards/card back.png"; img.onerror = () => { img.style.background = "linear-gradient(135deg,#f8d84c,#ec70a4)"; img.alt = `${card.label} image not added yet`; }; };
+ img.onerror = () => {
+  console.error("CARD IMAGE FAILED:", img.src);
+  img.alt = "IMAGE NOT FOUND: " + card.file;
+}; img.onerror = () => { img.style.background = "linear-gradient(135deg,#f8d84c,#ec70a4)"; img.alt = `${card.label} image not added yet`; }; };
   const label = document.createElement("div"); label.className="card-label"; label.textContent=card.label;
   button.append(img,label); button.addEventListener("click",()=>openViewer(index));
   return button;
